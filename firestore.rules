@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.planTier is string &&
+             data.planTier in ['free', 'pro_trial'] &&
+             data.billingCycle is string &&
+             data.billingCycle in ['monthly', 'annual'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidPitch(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.audience is string &&
+             data.audience in ['Criadores', 'Vendedores', 'Startups'] &&
+             data.format is string &&
+             data.format.size() >= 1 &&
+             data.format.size() <= 40 &&
+             data.durationLabel is string &&
+             data.durationLabel.size() >= 1 &&
+             data.durationLabel.size() <= 20 &&
+             data.durationSeconds is int &&
+             data.durationSeconds >= 10 &&
+             data.durationSeconds <= 300 &&
+             data.tone is string &&
+             data.tone.size() >= 1 &&
+             data.tone.size() <= 40 &&
+             data.problemAnswer is string &&
+             data.problemAnswer.size() >= 1 &&
+             data.problemAnswer.size() <= 600 &&
+             data.offerAnswer is string &&
+             data.offerAnswer.size() >= 1 &&
+             data.offerAnswer.size() <= 400 &&
+             data.hookText is string &&
+             data.hookText.size() >= 1 &&
+             data.hookText.size() <= 600 &&
+             data.bodyText is string &&
+             data.bodyText.size() >= 1 &&
+             data.bodyText.size() <= 2500 &&
+             data.ctaText is string &&
+             data.ctaText.size() >= 1 &&
+             data.ctaText.size() <= 600 &&
+             data.extraHooks is list &&
+             data.extraHooks.size() <= 10 &&
+             (data.extraHooks.size() == 0 || data.extraHooks[0] is string) &&
+             data.whatsappMessage is string &&
+             data.whatsappMessage.size() >= 1 &&
+             data.whatsappMessage.size() <= 1500 &&
+             data.favorite is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'planTier', 'billingCycle', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'planTier', 'billingCycle', 'createdAt', 'updatedAt']) &&
+                       isValidUserPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['planTier', 'billingCycle', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /pitches/{pitchId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(pitchId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(pitchId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'audience', 'format', 'durationLabel',
+                           'durationSeconds', 'tone', 'problemAnswer', 'offerAnswer',
+                           'hookText', 'bodyText', 'ctaText', 'extraHooks',
+                           'whatsappMessage', 'favorite', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'audience', 'format', 'durationLabel',
+                           'durationSeconds', 'tone', 'problemAnswer', 'offerAnswer',
+                           'hookText', 'bodyText', 'ctaText', 'extraHooks',
+                           'whatsappMessage', 'favorite', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPitch(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(pitchId) &&
+                         isValidPitch(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title', 'audience', 'format', 'durationLabel', 'durationSeconds',
+                             'tone', 'problemAnswer', 'offerAnswer', 'hookText', 'bodyText',
+                             'ctaText', 'extraHooks', 'whatsappMessage', 'favorite', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(pitchId);
+      }
+    }
+  }
+}

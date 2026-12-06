@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PitchPerfeito — Questionário IA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#AE2A08',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D14221',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#006195',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007ABC',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FFDAD2',
+        'light-on-surface-variant': '#5A413B',
+        'light-outline': '#8E7069',
+        'light-outline-variant': '#E2BFB6',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A3',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#621000',
+        'dark-primary-container': '#F85E3A',
+        'dark-on-primary-container': '#230200',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#95CCFF',
+        'dark-on-tertiary': '#003352',
+        'dark-tertiary-container': '#3597DD',
+        'dark-on-tertiary-container': '#000E1B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#5A413B',
+        'dark-on-surface-variant': '#E2BFB6',
+        'dark-outline': '#A98A82',
+        'dark-outline-variant': '#5A413B',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#B22C0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-gutter-lg pt-6 pb-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <a href="../home-modelos/TelaInicial.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para início" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Passo 2 de 4</span>
+        <span class="w-10" aria-hidden="true"></span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+        <div class="h-full w-1/2 rounded-full bg-light-primary"></div>
+      </div>
+    </header>
+
+    <main class="px-gutter-lg flex flex-col gap-gutter-lg flex-1">
+
+      <!-- Previous Answer Summary -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Criador de conteúdo • Reels 45s</span>
+        </div>
+        <span class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Editar</span>
+      </div>
+
+      <!-- Active Conversational Question -->
+      <section aria-label="Pergunta atual" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Qual problema você resolve e para quem?
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            A IA usa isso para criar um gancho específico que chama atenção nos 3 primeiros segundos.
+          </p>
+        </div>
+
+        <!-- Textarea Input -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Sua resposta</span>
+          <textarea rows="4" placeholder="Ex: Ajudo dentistas a lotar a agenda com anúncios simples no Instagram, sem depender de indicação." class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">Ajudo criadores e consultores a transformar conhecimento em vídeos curtos que vendem todos os dias.</textarea>
+        </label>
+
+        <!-- Quick Suggestion Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sugestões rápidas para completar</span>
+          <div class="flex flex-wrap gap-gutter-sm" id="suggestion-chips">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-light-surface-container">
+              <span data-design-text-token="label-md">+ Sem gastar com anúncios</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-light-surface-container">
+              <span data-design-text-token="label-md">+ Em 15 min por dia</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-light-surface-container">
+              <span data-design-text-token="label-md">+ Para iniciantes</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tone Selector -->
+      <section aria-label="Tom do pitch" class="flex flex-col gap-gutter-sm">
+        <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Tom da fala</span>
+        <div class="flex flex-wrap gap-gutter-sm" id="tone-chips">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-body text-label-md">
+            <span data-design-text-token="label-md">Direto e prático</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-light-surface-container">
+            <span data-design-text-token="label-md">Provocador</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-light-surface-container">
+            <span data-design-text-token="label-md">Consultivo</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Primary Action -->
+    <div class="fixed bottom-0 inset-x-0 z-20 max-w-[430px] mx-auto bg-light-surface border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+      <a href="../pitch-pronto/PitchPronto.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+        <span data-design-text-token="label-lg">Gerar pitch agora</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('#tone-chips button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tone-chips button').forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'inline-flex items-center rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-light-surface-container';
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = 'inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-body text-label-md';
+      });
+    });
+
+    const textarea = document.querySelector('textarea');
+    document.querySelectorAll('#suggestion-chips button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const addition = btn.textContent.replace('+', '').trim();
+        textarea.value = textarea.value.trim() + ' (' + addition.toLowerCase() + ')';
+      });
+    });
+  </script>
+
+
+</body></html>

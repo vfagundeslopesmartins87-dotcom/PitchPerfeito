@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-pitchper-b5b5ab24-228f-4669-9765-10e59addc184</string>
+    <string name="recaptcha_site_key" translatable="false">6Ld_bEAuAAAAAG1RLgMTTaQ-WzQfmIFmraAs8sH3</string>
+</resources>

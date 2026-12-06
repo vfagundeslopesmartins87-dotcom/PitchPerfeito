@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">PitchPerfeito</string>
+    <string name="auth_title">Seu estúdio de pitches com IA</string>
+    <string name="auth_subtitle">Crie roteiros de alto impacto, ganchos virais e mensagens para WhatsApp e salve tudo na sua conta.</string>
+    <string name="auth_sign_in_google">Entrar com Google</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_database">Dados</string>
+    <string name="nav_create">Criar</string>
+    <string name="nav_plans">Planos</string>
+    <string name="home_hero_title">Seu próximo pitch pronto em 1 minuto</string>
+    <string name="home_hero_subtitle">Responda 4 perguntas rápidas e receba um roteiro com gancho para gravar ou enviar.</string>
+    <string name="home_hero_cta">Responder perguntas</string>
+    <string name="home_saved_title">Seus pitches</string>
+    <string name="home_templates_title">Modelos para começar</string>
+    <string name="pitch_tab_script">Roteiro</string>
+    <string name="pitch_tab_hooks">Ganchos</string>
+    <string name="pitch_tab_whatsapp">WhatsApp</string>
+    <string name="pitch_copy">Copiar</string>
+    <string name="pitch_copied">Copiado!</string>
+    <string name="pitch_record">Gravar agora</string>
+</resources>

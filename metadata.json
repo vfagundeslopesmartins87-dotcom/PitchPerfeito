@@ -1,0 +1,6 @@
+{
+  "name": "PitchPerfeito",
+  "description": "Crie roteiros de pitch, ganchos virais e mensagens para WhatsApp com IA em segundos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

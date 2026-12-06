@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PitchPerfeito — Pitch Pronto</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#AE2A08',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D14221',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#006195',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007ABC',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FFDAD2',
+        'light-on-surface-variant': '#5A413B',
+        'light-outline': '#8E7069',
+        'light-outline-variant': '#E2BFB6',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A3',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#621000',
+        'dark-primary-container': '#F85E3A',
+        'dark-on-primary-container': '#230200',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#95CCFF',
+        'dark-on-tertiary': '#003352',
+        'dark-tertiary-container': '#3597DD',
+        'dark-on-tertiary-container': '#000E1B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#5A413B',
+        'dark-on-surface-variant': '#E2BFB6',
+        'dark-outline': '#A98A82',
+        'dark-outline-variant': '#5A413B',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#B22C0B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-gutter-lg pt-6 pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../home-modelos/TelaInicial.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para início" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Mentoria Destrava</h1>
+        <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">45s • Direto</span>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Regenerar pitch" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+      </button>
+    </header>
+
+    <main class="px-gutter-lg flex flex-col gap-gutter-lg flex-1">
+
+      <!-- Tabs: Roteiro / Ganchos / WhatsApp -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Modos do pitch" class="grid grid-cols-3 p-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button role="tab" id="tab-roteiro" aria-selected="true" aria-controls="panel-roteiro" tabindex="0" class="rounded-full bg-light-surface-container-lowest text-light-on-surface py-2 px-3 font-body text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Roteiro</span>
+          </button>
+          <button role="tab" id="tab-ganchos" aria-selected="false" aria-controls="panel-ganchos" tabindex="-1" class="rounded-full text-light-on-surface-variant py-2 px-3 font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-md">Ganchos</span>
+          </button>
+          <button role="tab" id="tab-whatsapp" aria-selected="false" aria-controls="panel-whatsapp" tabindex="-1" class="rounded-full text-light-on-surface-variant py-2 px-3 font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-md">WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Roteiro -->
+        <div role="tabpanel" id="panel-roteiro" aria-labelledby="tab-roteiro" tabindex="0" class="flex flex-col gap-gutter-md">
+
+          <!-- Hook Block -->
+          <article data-component-id="card-hook" data-component-type="card" data-component-variant="filled" class="rounded-xl bg-light-surface-variant border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-1.5 text-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Gancho viral</span>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">0–3s</span>
+            </header>
+            <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+              &#34;Se você grava vídeos todo dia e ainda depende de indicação para vender, o problema não é o seu algoritmo.&#34;
+            </p>
+          </article>
+
+          <!-- Body Block -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Desenvolvimento</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">3–35s</span>
+            </header>
+            <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+              &#34;A maioria dos criadores explica o produto inteiro antes de mostrar o resultado. Na Mentoria Destrava, você usa uma estrutura de 3 blocos em 15 minutos por dia para transformar visualizações em pedidos no direct.&#34;
+            </p>
+          </article>
+
+          <!-- CTA Block -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Chamada para ação</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">35–45s</span>
+            </header>
+            <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+              &#34;Comenta PITCH aqui embaixo que eu te envio o guia gratuito agora.&#34;
+            </p>
+          </article>
+
+          <!-- Pro Upsell Card -->
+          <a href="../planos-pro/PlanosPro.html" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">Estrutura avançada AIDA + 10 ganchos</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Desbloqueie no PitchPerfeito Pro</span>
+            </div>
+            <span class="material-symbols-outlined text-light-secondary text-[22px] shrink-0" aria-hidden="true">lock_open</span>
+          </a>
+
+        </div>
+
+        <!-- Panel 2: Ganchos (hidden by default) -->
+        <div role="tabpanel" id="panel-ganchos" aria-labelledby="tab-ganchos" tabindex="0" class="hidden flex-col gap-gutter-sm">
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Gancho 1 • Contraste</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;Pare de postar dicas soltas. É por isso que seu perfil cresce mas sua agenda continua vazia.&#34;</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Gancho 2 • Prova rápida</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;Um roteiro de 45 segundos gerou 18 conversas qualificadas ontem usando só essa abertura.&#34;</p>
+          </article>
+        </div>
+
+        <!-- Panel 3: WhatsApp (hidden by default) -->
+        <div role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" tabindex="0" class="hidden flex-col gap-gutter-sm">
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Mensagem pronta para envio</span>
+            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+              Oi! Vi que você produz conteúdo toda semana. Montei uma estrutura curta de 15 min/dia que transforma visualizações em pedidos no direct. Quer que eu te mande um exemplo aplicado ao seu perfil?
+            </p>
+          </article>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-20 max-w-[430px] mx-auto bg-light-surface border-t border-light-outline-variant px-gutter-lg py-gutter-md grid grid-cols-2 gap-gutter-sm">
+      <button id="copy-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-3.5 font-body text-label-lg hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+        <span data-design-text-token="label-lg">Copiar</span>
+      </button>
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-3.5 font-body text-label-lg hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+        <span data-design-text-token="label-lg">Gravar agora</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.className = 'rounded-full text-light-on-surface-variant py-2 px-3 font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+        });
+        panels.forEach(p => {
+          p.classList.add('hidden');
+          p.classList.remove('flex');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.className = 'rounded-full bg-light-surface-container-lowest text-light-on-surface py-2 px-3 font-body text-label-md transition-colors duration-state-change ease-state-change';
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      });
+    });
+
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', () => {
+      const label = copyBtn.querySelector('span[data-design-text-token]');
+      label.textContent = 'Copiado!';
+      setTimeout(() => { label.textContent = 'Copiar'; }, 1600);
+    });
+  </script>
+
+
+</body></html>
