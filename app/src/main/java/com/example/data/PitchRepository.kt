@@ -139,10 +139,16 @@ class PitchRepository(
         var docPath = "users/$userId/pitches"
         return try {
             val uid = requireUserId(userId)
-            require(pitch.title.isNotBlank()) { "Título do pitch não pode ficar vazio" }
-            require(pitch.hookText.isNotBlank()) { "Gancho não pode ficar vazio" }
-            require(pitch.bodyText.isNotBlank()) { "Desenvolvimento não pode ficar vazio" }
-            require(pitch.ctaText.isNotBlank()) { "Chamada para ação não pode ficar vazia" }
+            require(pitch.title.trim().isNotEmpty()) { "Título do pitch não pode ficar vazio" }
+            require(pitch.audience in Pitch.ALLOWED_AUDIENCES) { "Categoria inválida" }
+            require(pitch.format.trim().isNotEmpty()) { "Formato não pode ficar vazio" }
+            require(pitch.tone.trim().isNotEmpty()) { "Tom não pode ficar vazio" }
+            require(pitch.problemAnswer.trim().isNotEmpty()) { "Problema/público não pode ficar vazio" }
+            require(pitch.offerAnswer.trim().isNotEmpty()) { "Oferta não pode ficar vazia" }
+            require(pitch.hookText.trim().isNotEmpty()) { "Gancho não pode ficar vazio" }
+            require(pitch.bodyText.trim().isNotEmpty()) { "Desenvolvimento não pode ficar vazio" }
+            require(pitch.ctaText.trim().isNotEmpty()) { "Chamada para ação não pode ficar vazia" }
+            require(pitch.whatsappMessage.trim().isNotEmpty()) { "Mensagem WhatsApp não pode ficar vazia" }
 
             val docRef = db.collection("users").document(uid).collection("pitches").document()
             docPath = docRef.path

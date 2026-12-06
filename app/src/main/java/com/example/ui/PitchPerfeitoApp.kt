@@ -317,6 +317,8 @@ private fun AuthenticatedShell(
                                         Text(
                                             text = stringResource(R.string.nav_home),
                                             style = MaterialTheme.typography.labelMedium,
+                                            maxLines = 1,
+                                            softWrap = false,
                                         )
                                     },
                                     colors = NavigationBarItemDefaults.colors(
@@ -349,6 +351,8 @@ private fun AuthenticatedShell(
                                         Text(
                                             text = stringResource(R.string.nav_database),
                                             style = MaterialTheme.typography.labelMedium,
+                                            maxLines = 1,
+                                            softWrap = false,
                                         )
                                     },
                                     colors = NavigationBarItemDefaults.colors(
@@ -376,6 +380,8 @@ private fun AuthenticatedShell(
                                         Text(
                                             text = stringResource(R.string.nav_create),
                                             style = MaterialTheme.typography.labelMedium,
+                                            maxLines = 1,
+                                            softWrap = false,
                                         )
                                     },
                                     colors = NavigationBarItemDefaults.colors(
@@ -405,6 +411,8 @@ private fun AuthenticatedShell(
                                         Text(
                                             text = stringResource(R.string.nav_plans),
                                             style = MaterialTheme.typography.labelMedium,
+                                            maxLines = 1,
+                                            softWrap = false,
                                         )
                                     },
                                     colors = NavigationBarItemDefaults.colors(
@@ -544,6 +552,7 @@ private fun AuthenticatedShell(
 
                         PitchDetailScreen(
                             pitch = pitch,
+                            isListLoaded = pitchesState !is PitchListUiState.Loading,
                             isPro = userPreferences.hasProAccess,
                             aiActionState = aiActionState,
                             onRegenerate = pitchViewModel::regeneratePitch,

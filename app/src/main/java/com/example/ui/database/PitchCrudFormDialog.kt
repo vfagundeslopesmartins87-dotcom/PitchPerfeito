@@ -56,9 +56,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.model.Pitch
 
-private val FormFormats = listOf("Reels 45s", "Reels 30s", "Áudio WhatsApp", "Pitch 60s")
-private val FormTones = listOf("Direto e prático", "Provocador", "Consultivo", "Empático")
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PitchCrudFormDialog(
@@ -80,6 +77,9 @@ fun PitchCrudFormDialog(
     var hookText by remember(initialPitch) { mutableStateOf(initialPitch?.hookText.orEmpty()) }
     var bodyText by remember(initialPitch) { mutableStateOf(initialPitch?.bodyText.orEmpty()) }
     var ctaText by remember(initialPitch) { mutableStateOf(initialPitch?.ctaText.orEmpty()) }
+    var extraHooksText by remember(initialPitch) {
+        mutableStateOf(initialPitch?.extraHooks?.joinToString("\n").orEmpty())
+    }
     var whatsappMessage by remember(initialPitch) { mutableStateOf(initialPitch?.whatsappMessage.orEmpty()) }
     var favorite by remember(initialPitch) { mutableStateOf(initialPitch?.favorite ?: false) }
 
@@ -250,7 +250,7 @@ fun PitchCrudFormDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        FormFormats.forEach { preset ->
+                        Pitch.DEFAULT_FORMATS.forEach { preset ->
                             Surface(
                                 shape = CircleShape,
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -282,7 +282,7 @@ fun PitchCrudFormDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        FormTones.forEach { preset ->
+                        Pitch.DEFAULT_TONES.forEach { preset ->
                             Surface(
                                 shape = CircleShape,
                                 color = if (tone == preset) {
@@ -351,6 +351,15 @@ fun PitchCrudFormDialog(
                     )
 
                     FormTextField(
+                        label = "Ganchos extras (opcional, 1 por linha)",
+                        value = extraHooksText,
+                        onValueChange = { if (it.length <= 1500) extraHooksText = it },
+                        placeholder = "Ex: Contraste • Pare de postar sem estratégia",
+                        minLines = 2,
+                        testTag = "crud_extra_hooks_input",
+                    )
+
+                    FormTextField(
                         label = "Mensagem para WhatsApp *",
                         value = whatsappMessage,
                         onValueChange = { if (it.length <= 1500) whatsappMessage = it },
@@ -413,8 +422,9 @@ fun PitchCrudFormDialog(
                             val errorMsg = when {
                                 title.isBlank() -> "Informe um título para o registro."
                                 format.isBlank() -> "Informe o formato."
-                                parsedDuration == null || parsedDuration !in 10L..300L ->
-                                    "A duração deve estar entre 10 e 300 segundos."
+                                parsedDuration == null ||
+                                    parsedDuration !in Pitch.MIN_DURATION_SECONDS..Pitch.MAX_DURATION_SECONDS ->
+                                    "A duração deve estar entre ${Pitch.MIN_DURATION_SECONDS} e ${Pitch.MAX_DURATION_SECONDS} segundos."
                                 tone.isBlank() -> "Informe o tom da fala."
                                 problemAnswer.isBlank() -> "Informe o problema e público-alvo."
                                 offerAnswer.isBlank() -> "Informe a oferta ou diferencial."
@@ -433,6 +443,11 @@ fun PitchCrudFormDialog(
                             validationError = null
                             isSubmitting = true
                             val safeDuration = parsedDuration!!
+                            val parsedExtraHooks = extraHooksText
+                                .lines()
+                                .map { it.trim() }
+                                .filter { it.isNotEmpty() }
+                                .take(10)
                             val payload = (initialPitch ?: Pitch()).copy(
                                 title = title.trim(),
                                 audience = audience,
@@ -445,6 +460,7 @@ fun PitchCrudFormDialog(
                                 hookText = hookText.trim(),
                                 bodyText = bodyText.trim(),
                                 ctaText = ctaText.trim(),
+                                extraHooks = parsedExtraHooks,
                                 whatsappMessage = whatsappMessage.trim(),
                                 favorite = favorite,
                             )

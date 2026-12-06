@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.example.model.Pitch
 import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.DarkOnBackground
+import com.example.ui.theme.DarkOnPrimary
 import com.example.ui.theme.DarkOnSurfaceVariant
 import com.example.ui.theme.DarkOutlineVariant
 import com.example.ui.theme.DarkPrimary
@@ -136,7 +137,10 @@ fun TeleprompterScreen(
                 ) {
                     IconButton(
                         onClick = onBack,
-                        modifier = Modifier.size(40.dp).testTag("teleprompter_close_button"),
+                        modifier = Modifier
+                            .size(44.dp)
+                            .minimumInteractiveComponentSize()
+                            .testTag("teleprompter_close_button"),
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Close,
@@ -171,7 +175,10 @@ fun TeleprompterScreen(
                             elapsedSeconds = 0
                             scope.launch { scrollState.animateScrollTo(0) }
                         },
-                        modifier = Modifier.size(40.dp).testTag("teleprompter_reset_button"),
+                        modifier = Modifier
+                            .size(44.dp)
+                            .minimumInteractiveComponentSize()
+                            .testTag("teleprompter_reset_button"),
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Replay,
@@ -217,7 +224,7 @@ fun TeleprompterScreen(
                                     Text(
                                         text = label,
                                         style = MonoMetricsStyle,
-                                        color = if (selected) MaterialTheme.colorScheme.onPrimary else DarkOnBackground,
+                                        color = if (selected) DarkOnPrimary else DarkOnBackground,
                                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                                     )
                                 }
@@ -226,6 +233,7 @@ fun TeleprompterScreen(
 
                         FloatingActionButton(
                             onClick = {
+                                if (pitch == null) return@FloatingActionButton
                                 if (isPlaying) {
                                     isPlaying = false
                                 } else if (countdown == 0) {
@@ -238,7 +246,7 @@ fun TeleprompterScreen(
                             },
                             shape = CircleShape,
                             containerColor = DarkPrimary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            contentColor = DarkOnPrimary,
                             modifier = Modifier.testTag("teleprompter_play_pause_button"),
                         ) {
                             Icon(
@@ -285,7 +293,7 @@ fun TeleprompterScreen(
                 Column(
                     modifier = Modifier
                         .widthIn(max = 600.dp)
-                        .fillMaxSize()
+                        .fillMaxWidth()
                         .verticalScroll(scrollState)
                         .padding(horizontal = 24.dp, vertical = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(28.dp),
@@ -339,6 +347,19 @@ fun TeleprompterScreen(
                     }
 
                     Spacer(modifier = Modifier.height(140.dp))
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Roteiro indisponível para gravação.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = DarkOnSurfaceVariant,
+                    )
                 }
             }
 

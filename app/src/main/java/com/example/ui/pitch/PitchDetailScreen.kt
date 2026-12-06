@@ -84,6 +84,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun PitchDetailScreen(
     pitch: Pitch?,
+    isListLoaded: Boolean = true,
     isPro: Boolean,
     aiActionState: AiActionState,
     onRegenerate: (Pitch) -> Unit,
@@ -132,7 +133,10 @@ fun PitchDetailScreen(
                 ) {
                     IconButton(
                         onClick = onBack,
-                        modifier = Modifier.size(40.dp).testTag("pitch_back_button"),
+                        modifier = Modifier
+                            .size(44.dp)
+                            .minimumInteractiveComponentSize()
+                            .testTag("pitch_back_button"),
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -177,7 +181,10 @@ fun PitchDetailScreen(
                         IconButton(
                             onClick = { if (pitch != null) onRegenerate(pitch) },
                             enabled = pitch != null && !isRegenerating,
-                            modifier = Modifier.size(40.dp).testTag("regenerate_pitch_button"),
+                            modifier = Modifier
+                                .size(44.dp)
+                                .minimumInteractiveComponentSize()
+                                .testTag("regenerate_pitch_button"),
                         ) {
                             if (isRegenerating) {
                                 CircularProgressIndicator(
@@ -205,7 +212,10 @@ fun PitchDetailScreen(
                             ) {
                                 IconButton(
                                     onClick = { menuExpanded = true },
-                                    modifier = Modifier.size(40.dp).testTag("pitch_more_button"),
+                                    modifier = Modifier
+                                        .size(44.dp)
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("pitch_more_button"),
                                 ) {
                                     Icon(
                                         imageVector = Icons.Filled.MoreVert,
@@ -352,10 +362,33 @@ fun PitchDetailScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
+                    .padding(innerPadding)
+                    .padding(24.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                if (!isListLoaded) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                } else {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(
+                            text = "Registro não encontrado",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Este pitch pode ter sido excluído ou movido.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                        OutlinedButton(onClick = onBack, shape = CircleShape) {
+                            Text("Voltar")
+                        }
+                    }
+                }
             }
             return@Scaffold
         }

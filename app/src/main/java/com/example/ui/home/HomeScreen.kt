@@ -70,8 +70,6 @@ import com.example.model.UserPreferences
 import com.example.ui.PitchListUiState
 import com.example.ui.theme.MonoMetricsStyle
 
-private val AudienceFilters = listOf("Todos", "Criadores", "Vendedores", "Startups")
-
 @Composable
 fun HomeScreen(
     pitchesState: PitchListUiState,
@@ -283,7 +281,7 @@ fun HomeScreen(
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    items(AudienceFilters) { filter ->
+                    items(Pitch.FILTER_OPTIONS) { filter ->
                         val selected = selectedFilter == filter
                         Surface(
                             shape = CircleShape,
@@ -578,7 +576,7 @@ private fun SavedPitchCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = onToggleFavorite,
-                        modifier = Modifier.size(36.dp),
+                        modifier = Modifier.minimumInteractiveComponentSize(),
                     ) {
                         Icon(
                             imageVector = if (pitch.favorite) Icons.Filled.Star else Icons.Outlined.StarBorder,

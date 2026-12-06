@@ -14,8 +14,11 @@
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keepattributes SourceFile,LineNumberTable
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Preserve Firestore POJOs and @Keep annotated model classes when R8/minify is enabled
+-keepclassmembers class com.example.model.** {
+    public <init>(...);
+    <fields>;
+    <methods>;
+}

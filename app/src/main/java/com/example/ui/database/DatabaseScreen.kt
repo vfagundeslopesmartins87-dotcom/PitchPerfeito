@@ -67,11 +67,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.model.Pitch
+import com.example.model.PitchSortColumn
+import com.example.model.filterAndSortPitches
 import com.example.ui.PitchListUiState
-import com.example.ui.PitchSortColumn
 import com.example.ui.theme.MonoMetricsStyle
-
-private val CategoryFilters = listOf("Todos", "Criadores", "Vendedores", "Startups")
 
 @Composable
 fun DatabaseScreen(
@@ -106,29 +105,14 @@ fun DatabaseScreen(
         sortColumn,
         sortAscending,
     ) {
-        val query = searchQuery.trim().lowercase()
-        val matched = allPitches.filter { pitch ->
-            val categoryOk = selectedCategory == "Todos" || pitch.audience == selectedCategory
-            val favOk = !favoritesOnly || pitch.favorite
-            val searchOk = query.isEmpty() ||
-                pitch.title.lowercase().contains(query) ||
-                pitch.audience.lowercase().contains(query) ||
-                pitch.format.lowercase().contains(query) ||
-                pitch.tone.lowercase().contains(query) ||
-                pitch.hookText.lowercase().contains(query) ||
-                pitch.bodyText.lowercase().contains(query)
-            categoryOk && favOk && searchOk
-        }
-
-        val sorted = when (sortColumn) {
-            PitchSortColumn.TITLE -> matched.sortedBy { it.title.lowercase() }
-            PitchSortColumn.CATEGORY -> matched.sortedBy { it.audience.lowercase() }
-            PitchSortColumn.DURATION -> matched.sortedBy { it.durationSeconds }
-            PitchSortColumn.UPDATED_AT -> matched.sortedBy {
-                (it.updatedAt ?: it.createdAt)?.seconds ?: 0L
-            }
-        }
-        if (sortAscending) sorted else sorted.reversed()
+        filterAndSortPitches(
+            pitches = allPitches,
+            searchQuery = searchQuery,
+            selectedCategory = selectedCategory,
+            favoritesOnly = favoritesOnly,
+            sortColumn = sortColumn,
+            sortAscending = sortAscending,
+        )
     }
 
     Box(
@@ -146,7 +130,7 @@ fun DatabaseScreen(
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(
@@ -155,7 +139,7 @@ fun DatabaseScreen(
                     ) {
                         Text(
                             text = "Banco de Registros",
-                            style = MaterialTheme.typography.displayLarge,
+                            style = MaterialTheme.typography.headlineLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
@@ -244,7 +228,7 @@ fun DatabaseScreen(
                         modifier = Modifier.weight(1f),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        items(CategoryFilters) { category ->
+                        items(Pitch.FILTER_OPTIONS) { category ->
                             val selected = selectedCategory == category
                             Surface(
                                 shape = CircleShape,
@@ -558,7 +542,7 @@ private fun ResponsiveDataTable(
             } else {
                 Modifier
                     .horizontalScroll(tableScrollState)
-                    .width(740.dp)
+                    .width(804.dp)
             }
 
             Column(modifier = tableModifier) {
@@ -575,14 +559,16 @@ private fun ResponsiveDataTable(
                         active = sortColumn == PitchSortColumn.TITLE,
                         ascending = sortAscending,
                         onClick = { onToggleSort(PitchSortColumn.TITLE) },
-                        modifier = if (isWide) Modifier.weight(2.2f) else Modifier.width(200.dp),
+                        modifier = (if (isWide) Modifier.weight(2.2f) else Modifier.width(200.dp))
+                            .testTag("sort_header_TITLE"),
                     )
                     SortableHeaderCell(
                         label = "Categoria",
                         active = sortColumn == PitchSortColumn.CATEGORY,
                         ascending = sortAscending,
                         onClick = { onToggleSort(PitchSortColumn.CATEGORY) },
-                        modifier = if (isWide) Modifier.weight(1.1f) else Modifier.width(110.dp),
+                        modifier = (if (isWide) Modifier.weight(1.1f) else Modifier.width(110.dp))
+                            .testTag("sort_header_CATEGORY"),
                     )
                     Text(
                         text = "Formato",
@@ -595,7 +581,8 @@ private fun ResponsiveDataTable(
                         active = sortColumn == PitchSortColumn.DURATION,
                         ascending = sortAscending,
                         onClick = { onToggleSort(PitchSortColumn.DURATION) },
-                        modifier = if (isWide) Modifier.weight(0.8f) else Modifier.width(84.dp),
+                        modifier = (if (isWide) Modifier.weight(0.8f) else Modifier.width(84.dp))
+                            .testTag("sort_header_DURATION"),
                     )
                     Text(
                         text = "Tom",
@@ -607,7 +594,7 @@ private fun ResponsiveDataTable(
                         text = "Ações",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.width(116.dp),
+                        modifier = Modifier.width(148.dp),
                     )
                 }
 
@@ -625,11 +612,14 @@ private fun ResponsiveDataTable(
                         Row(
                             modifier = if (isWide) Modifier.weight(2.2f) else Modifier.width(200.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             IconButton(
                                 onClick = { onToggleFavorite(pitch) },
-                                modifier = Modifier.size(32.dp),
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("row_favorite_${pitch.id}"),
                             ) {
                                 Icon(
                                     imageVector = if (pitch.favorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
@@ -699,14 +689,14 @@ private fun ResponsiveDataTable(
                         )
 
                         Row(
-                            modifier = Modifier.width(116.dp),
+                            modifier = Modifier.width(148.dp),
                             horizontalArrangement = Arrangement.spacedBy(2.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             IconButton(
                                 onClick = { onOpen(pitch.id) },
                                 modifier = Modifier
-                                    .size(36.dp)
+                                    .size(48.dp)
                                     .testTag("row_view_${pitch.id}"),
                             ) {
                                 Icon(
@@ -719,7 +709,7 @@ private fun ResponsiveDataTable(
                             IconButton(
                                 onClick = { onEdit(pitch) },
                                 modifier = Modifier
-                                    .size(36.dp)
+                                    .size(48.dp)
                                     .testTag("row_edit_${pitch.id}"),
                             ) {
                                 Icon(
@@ -732,7 +722,7 @@ private fun ResponsiveDataTable(
                             IconButton(
                                 onClick = { onDelete(pitch) },
                                 modifier = Modifier
-                                    .size(36.dp)
+                                    .size(48.dp)
                                     .testTag("row_delete_${pitch.id}"),
                             ) {
                                 Icon(
@@ -807,7 +797,8 @@ private fun ResponsiveRecordCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onOpen),
+            .clickable(onClick = onOpen)
+            .testTag("record_card_${pitch.id}"),
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -870,7 +861,12 @@ private fun ResponsiveRecordCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onToggleFavorite) {
+                IconButton(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("card_favorite_${pitch.id}"),
+                ) {
                     Icon(
                         imageVector = if (pitch.favorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
                         contentDescription = "Favoritar",
@@ -878,7 +874,12 @@ private fun ResponsiveRecordCard(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(onClick = onEdit) {
+                    TextButton(
+                        onClick = onEdit,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("card_edit_${pitch.id}"),
+                    ) {
                         Icon(
                             imageVector = Icons.Outlined.Edit,
                             contentDescription = null,
@@ -892,6 +893,9 @@ private fun ResponsiveRecordCard(
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("card_delete_${pitch.id}"),
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.DeleteOutline,

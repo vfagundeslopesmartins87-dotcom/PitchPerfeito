@@ -219,7 +219,7 @@ fun QuestionnaireScreen(
                             .minimumInteractiveComponentSize()
                             .testTag("questionnaire_next_or_generate_button"),
                     ) {
-                        if (isGenerating) {
+                        if (aiActionState is AiActionState.Generating) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(20.dp),
                                 color = MaterialTheme.colorScheme.onPrimary,
@@ -227,7 +227,7 @@ fun QuestionnaireScreen(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = (aiActionState as AiActionState.Generating).message,
+                                text = aiActionState.message,
                                 style = MaterialTheme.typography.labelLarge,
                             )
                         } else {

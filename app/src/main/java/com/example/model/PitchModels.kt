@@ -50,8 +50,54 @@ data class Pitch(
     )
 
     companion object {
+        const val MIN_DURATION_SECONDS = 10L
+        const val MAX_DURATION_SECONDS = 300L
         val ALLOWED_AUDIENCES = listOf("Criadores", "Vendedores", "Startups")
+        val FILTER_OPTIONS = listOf("Todos") + ALLOWED_AUDIENCES
+        val DEFAULT_FORMATS = listOf("Reels 45s", "Reels 30s", "Áudio WhatsApp", "Pitch 60s")
+        val DEFAULT_TONES = listOf("Direto e prático", "Provocador", "Consultivo", "Empático")
     }
+}
+
+enum class PitchSortColumn {
+    TITLE,
+    CATEGORY,
+    DURATION,
+    UPDATED_AT,
+}
+
+fun filterAndSortPitches(
+    pitches: List<Pitch>,
+    searchQuery: String,
+    selectedCategory: String,
+    favoritesOnly: Boolean,
+    sortColumn: PitchSortColumn,
+    sortAscending: Boolean,
+): List<Pitch> {
+    val query = searchQuery.trim().lowercase()
+    val matched = pitches.filter { pitch ->
+        val categoryOk = selectedCategory == "Todos" || pitch.audience == selectedCategory
+        val favOk = !favoritesOnly || pitch.favorite
+        val searchOk = query.isEmpty() ||
+            pitch.title.lowercase().contains(query) ||
+            pitch.audience.lowercase().contains(query) ||
+            pitch.format.lowercase().contains(query) ||
+            pitch.tone.lowercase().contains(query) ||
+            pitch.hookText.lowercase().contains(query) ||
+            pitch.bodyText.lowercase().contains(query) ||
+            pitch.ctaText.lowercase().contains(query)
+        categoryOk && favOk && searchOk
+    }
+
+    val sorted = when (sortColumn) {
+        PitchSortColumn.TITLE -> matched.sortedBy { it.title.lowercase() }
+        PitchSortColumn.CATEGORY -> matched.sortedBy { it.audience.lowercase() }
+        PitchSortColumn.DURATION -> matched.sortedBy { it.durationSeconds }
+        PitchSortColumn.UPDATED_AT -> matched.sortedBy {
+            (it.updatedAt ?: it.createdAt)?.seconds ?: 0L
+        }
+    }
+    return if (sortAscending) sorted else sorted.reversed()
 }
 
 @Keep

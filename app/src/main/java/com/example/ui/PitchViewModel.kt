@@ -7,6 +7,7 @@ import com.example.data.PitchAiRepository
 import com.example.data.PitchRepository
 import com.example.model.Pitch
 import com.example.model.PitchDraftRequest
+import com.example.model.PitchSortColumn
 import com.example.model.PitchTemplate
 import com.example.model.UserPreferences
 import com.google.firebase.firestore.FirebaseFirestoreException
@@ -32,13 +33,6 @@ sealed interface AiActionState {
     data object Idle : AiActionState
     data class Generating(val message: String) : AiActionState
     data class Error(val message: String) : AiActionState
-}
-
-enum class PitchSortColumn {
-    TITLE,
-    CATEGORY,
-    DURATION,
-    UPDATED_AT,
 }
 
 class PitchViewModel(
