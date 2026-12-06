@@ -48,8 +48,8 @@ A interface gráfica nativa do app usa Android Jetpack Compose e exige um APK in
 
 ```bash
 pkg update && pkg install python git -y
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-cd SEU-REPOSITORIO
+git clone https://github.com/SEU-USUARIO/PitchPerfeito.git
+cd PitchPerfeito
 python termux/pitch_cli.py
 ```
 
