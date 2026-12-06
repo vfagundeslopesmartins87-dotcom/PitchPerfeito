@@ -69,6 +69,7 @@ import com.example.ui.plans.PlansScreen
 import com.example.ui.questionnaire.QuestionnaireScreen
 import com.example.ui.teleprompter.TeleprompterScreen
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -91,13 +92,20 @@ fun PitchPerfeitoApp() {
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-    DisposableEffect(Unit) {
+    val authInstance = remember(context) {
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            FirebaseApp.initializeApp(context)
+        }
+        Firebase.auth
+    }
+
+    var currentUser by remember { mutableStateOf(authInstance.currentUser) }
+    DisposableEffect(authInstance) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
             currentUser = auth.currentUser
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+        authInstance.addAuthStateListener(listener)
+        onDispose { authInstance.removeAuthStateListener(listener) }
     }
 
     LaunchedEffect(Unit) {

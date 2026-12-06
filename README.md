@@ -41,3 +41,21 @@
 - Gerar o pacote Android App Bundle (`.aab`):
   - No **AI Studio**, abra o menu de **Configurações** (ícone de engrenagem) e selecione a opção para gerar e baixar o **AAB** (ou enviar o código ao **GitHub**).
   - Para publicar o arquivo `.aab` no GitHub sem versionar binários no código-fonte, crie uma nova **Release** no seu repositório e anexe o `.aab` baixado.
+
+## Uso no Termux (Terminal)
+
+A interface gráfica nativa do app usa Android Jetpack Compose e exige um APK instalado no aparelho. Para usar o **PitchPerfeito** diretamente no terminal do Termux, o projeto inclui uma versão CLI em Python (`termux/pitch_cli.py`) sem dependências externas:
+
+```bash
+pkg update && pkg install python git -y
+git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+cd SEU-REPOSITORIO
+python termux/pitch_cli.py
+```
+
+- **O que funciona no Termux CLI:** busca, filtros por categoria e favoritos, ordenação, tabela responsiva para tela de celular, visualização completa e CRUD completo (criar, editar e excluir com confirmação) salvos localmente em `termux/pitches_db.json`.
+- **Geração com IA no terminal (opcional):** defina `export GEMINI_API_KEY="sua_chave"` antes de iniciar e use a opção `[10] Gerar com IA`.
+- **Abrir o app Android pelo Termux (se o APK estiver instalado):**
+  ```bash
+  am start -n com.aistudio.pitchperfeito.mrxqvk/com.example.MainActivity
+  ```

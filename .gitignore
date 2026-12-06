@@ -17,3 +17,6 @@ local.properties
 .env
 debug.keystore
 *-debug.log
+termux/pitches_db.json
+termux/*.tmp
+termux/__pycache__/
